@@ -1,18 +1,18 @@
 class Solution {
 public:
-    vector<int> twoSum(vector<int>& nums, int target) {
-        int n=nums.size();
+    vector<int> twoSum(vector<int>& arr, int target) {
+        int n=arr.size();
+        unordered_map<int, int> storing;
         for(int i=0; i<=n-1; i++){
-            int tofind = target-nums[i];
-            for(int j=0; j<=n-1; j++){
-                if(i==j){
-                    continue;
+            int tofind = target-arr[i];
+            if(storing.find(tofind) != storing.end())
+                {
+                return {storing[tofind],i};
                 }
-                if(nums[j] == tofind){
-                    return {i,j};
-                }
-            }
-        }
-        return{};
+                storing[arr[i]] = i;
+            } 
+            
+        
+        return {};
     }
 };
