@@ -10,9 +10,7 @@ public:
         unordered_map<char,int> stringtwo;
         for(int i=0; i<=n-1; i++){
             stringone[s[i]]++;
-        }
-        for(int j=0; j<=m-1; j++){
-            stringtwo[t[j]]++;
+            stringtwo[t[i]]++;
         }
         return stringone == stringtwo;
     }
