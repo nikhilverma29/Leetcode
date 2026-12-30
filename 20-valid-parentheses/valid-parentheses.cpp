@@ -1,31 +1,31 @@
 class Solution {
 public:
     bool isValid(string s) {
-        stack<char> mystack;
-        
-        for(int i = 0; i < s.length(); i++) {
-            char c = s[i];
-            
-            if (c == '(' || c == '[' || c == '{') {
-                mystack.push(c);
-            } 
+        stack<char> st;
+
+        for(int i = 0; i < s.size(); i++) {
+            char ch = s[i];
+
+            if(ch == '(' || ch == '{' || ch == '[') {
+                st.push(ch);
+            }
             else {
-                if(mystack.empty()) {
+                if(st.empty()) {
                     return false;
                 }
-                
-                char topchar = mystack.top();
-                if((c == ')' && topchar == '(') || 
-                   (c == ']' && topchar == '[') || 
-                   (c == '}' && topchar == '{')) {
-                    mystack.pop();
-                } 
-                else {
+
+                char top = st.top();
+
+                if((ch == ')' && top != '(') ||
+                   (ch == '}' && top != '{') ||
+                   (ch == ']' && top != '[')) {
                     return false;
                 }
+
+                st.pop();
             }
         }
-        
-        return mystack.empty();
+
+        return st.empty();
     }
 };
